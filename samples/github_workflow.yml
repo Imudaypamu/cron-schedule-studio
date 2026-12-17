@@ -1,0 +1,10 @@
+﻿name: nightly-data-quality
+on:
+  schedule:
+    - cron: '0 3 * * *'
+    - cron: '*/15 9-17 * * 1-5'
+jobs:
+  dq:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "run checks"

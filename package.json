@@ -1,0 +1,42 @@
+{
+  "name": "cron-schedule-studio",
+  "displayName": "Cron Schedule Studio",
+  "description": "Explain, build and audit cron schedules: Unix cron, Quartz, AWS EventBridge cron() and rate(). Hovers, CodeLens, validation, next-run previews in any time zone, and a workspace schedule heatmap for Airflow, Terraform, GitHub Actions and Kubernetes.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#0b4f6c", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/cron-schedule-studio.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/cron-schedule-studio/issues" },
+  "homepage": "https://github.com/Imudaypamu/cron-schedule-studio#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Linters", "Other"],
+  "keywords": ["cron", "crontab", "quartz", "eventbridge", "airflow", "schedule", "aws", "github actions", "kubernetes cronjob", "rate expression"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "cronStudio.open", "title": "Open Cron Studio", "category": "Cron Studio", "icon": "$(watch)" },
+      { "command": "cronStudio.workspace", "title": "Show Workspace Schedules", "category": "Cron Studio" },
+      { "command": "cronStudio.explain", "title": "Explain Cron Expression", "category": "Cron Studio" },
+      { "command": "cronStudio.insert", "title": "Insert Cron Expression…", "category": "Cron Studio" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "cronStudio.explain", "when": "editorHasSelection", "group": "z_cron@1" },
+        { "command": "cronStudio.open", "when": "editorHasSelection", "group": "z_cron@2" }
+      ]
+    },
+    "configuration": {
+      "title": "Cron Schedule Studio",
+      "properties": {
+        "cronStudio.timeZone": { "type": "string", "default": "UTC", "description": "Time zone for Unix/Quartz next-run previews: UTC, local, or an IANA name such as America/New_York. EventBridge is always UTC." },
+        "cronStudio.codeLens": { "type": "boolean", "default": true, "description": "Show a plain-English CodeLens above detected schedules." },
+        "cronStudio.diagnostics": { "type": "boolean", "default": true, "description": "Report invalid or risky schedules in the Problems panel." },
+        "cronStudio.maxFiles": { "type": "number", "default": 3000, "description": "Maximum files scanned for the workspace view." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}
