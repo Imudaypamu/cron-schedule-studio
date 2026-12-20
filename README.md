@@ -1,5 +1,7 @@
 # ⏱ Cron Schedule Studio
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/cron-schedule-studio](https://github.com/Imudaypamu/cron-schedule-studio)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 
 **Know exactly when your jobs run.** Cron Schedule Studio explains any schedule expression in plain English, previews the next runs in any time zone, converts between dialects, and finds every schedule in your workspace: Airflow DAGs, EventBridge rules, Terraform, CloudFormation/SAM, GitHub Actions, Kubernetes CronJobs, Spring `@Scheduled` and crontab files. A weekly load heatmap shows them all together.
@@ -108,5 +110,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/cron-schedule-studio](https://github.com/Imudaypamu/cron-schedule-studio)
 <!-- common:end -->
